@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Code Phone Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0f0f13;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background 0.4s ease;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+      opacity: 0.95;
+    }
+
+    p.subtitle {
+      font-size: 0.9rem;
+      opacity: 0.45;
+      margin-bottom: 3rem;
+    }
+
+    .counter-display {
+      font-size: clamp(5rem, 20vw, 9rem);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.04em;
+      transition: transform 0.1s ease, color 0.4s ease;
+    }
+
+    .counter-display.bump {
+      transform: scale(1.12);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    button {
+      padding: 0.85rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s;
+      min-width: 80px;
+    }
+
+    button:active { transform: scale(0.94); }
+
+    #btn-dec  { background: #333; color: #fff; }
+    #btn-inc  { background: #5c6fff; color: #fff; }
+    #btn-reset { background: transparent; color: #888; border: 1px solid #333; font-size: 0.85rem; padding: 0.6rem 1.2rem; }
+
+    .message {
+      font-size: 0.95rem;
+      opacity: 0.5;
+      height: 1.4em;
+      transition: opacity 0.3s;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 1.2rem;
+      font-size: 0.75rem;
+      opacity: 0.25;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Claude Code &mdash; Phone Demo</h1>
+  <p class="subtitle">Built live from a phone via Claude Code on the web</p>
+
+  <div class="counter-display" id="display">0</div>
+
+  <div class="buttons">
+    <button id="btn-dec">&#8722;</button>
+    <button id="btn-inc">&#43;</button>
+  </div>
+  <button id="btn-reset">Reset</button>
+
+  <p class="message" id="message">&nbsp;</p>
+
+  <footer>brendanmonahan24-sketch/clean-container</footer>
+
+  <script>
+    const display = document.getElementById('display');
+    const message = document.getElementById('message');
+    let count = 0;
+
+    const COLORS = [
+      { bg: '#0f0f13', fg: '#ffffff' },
+      { bg: '#0d1f3c', fg: '#6699ff' },
+      { bg: '#1a0d2e', fg: '#c77dff' },
+      { bg: '#0d2818', fg: '#4ade80' },
+      { bg: '#2e0d0d', fg: '#ff6b6b' },
+      { bg: '#1a1a0d', fg: '#facc15' },
+    ];
+
+    const MESSAGES = {
+      0:   'Start counting!',
+      1:   'One down.',
+      5:   'Five! High five!',
+      10:  'Ten — keep going.',
+      20:  'Twenty. You\'re on a roll.',
+      42:  'The answer to everything.',
+      100: '100! Incredible.',
+    };
+
+    function updateDisplay() {
+      const colorIdx = Math.abs(count) % COLORS.length;
+      const { bg, fg } = COLORS[colorIdx];
+      document.body.style.background = bg;
+      display.style.color = fg;
+      display.textContent = count;
+
+      display.classList.remove('bump');
+      void display.offsetWidth;
+      display.classList.add('bump');
+
+      message.textContent = MESSAGES[count] ?? (count < 0 ? 'Going negative…' : ' ');
+    }
+
+    document.getElementById('btn-inc').addEventListener('click', () => { count++; updateDisplay(); });
+    document.getElementById('btn-dec').addEventListener('click', () => { count--; updateDisplay(); });
+    document.getElementById('btn-reset').addEventListener('click', () => { count = 0; updateDisplay(); });
+
+    display.addEventListener('transitionend', () => display.classList.remove('bump'));
+  </script>
+
+</body>
+</html>
